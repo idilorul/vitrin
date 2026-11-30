@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Vitrin.Api.Data;
 using Vitrin.Api.Models;
 using Microsoft.EntityFrameworkCore;
+using Vitrin.Api.Dtos;
 
 namespace Vitrin.Api.Controllers;
 
@@ -32,9 +33,16 @@ public async Task<ActionResult<Screen>> GetById(int id)
     return Ok(screen);
 }
     [HttpPost]
-    public async Task<ActionResult<Screen>> Create(Screen screen)
+    public async Task<ActionResult<Screen>> Create(CreateScreenDto dto)
     {
-        screen.CreatedAt = DateTime.UtcNow;
+        var screen = new Screen
+        {
+            Name = dto.Name,
+            Location = dto.Location,
+            CreatedAt = DateTime.UtcNow,
+            IsOnline = false
+        };
+
         _db.Screens.Add(screen);
         await _db.SaveChangesAsync();
 

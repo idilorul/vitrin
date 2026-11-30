@@ -31,4 +31,14 @@ Content-Type: application/json
 
 ###
 
-DELETE {{host}}/api/screens/2
+DELETE {{host}}/api/screens/3
+
+###
+
+POST {{host}}/api/screens
+Content-Type: application/json
+
+{
+  "name":"",
+  "location": "Test"
+}
