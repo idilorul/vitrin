@@ -9,4 +9,5 @@ public VitrinDbContext(DbContextOptions<VitrinDbContext> options) : base(options
 {
 }
 public DbSet<Screen> Screens => Set<Screen>();
+public DbSet<Media> MediaItems => Set<Media>();
 }
