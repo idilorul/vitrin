@@ -19,7 +19,7 @@ Content-Type: application/json
 
 ###
 
-PUT {{host}}/api/screens/2
+PUT {{host}}/api/screens/4
 Content-Type: application/json
 
 {
@@ -40,5 +40,14 @@ Content-Type: application/json
 
 {
   "name":"",
+  "location": "Test"
+}
+
+###
+PUT {{host}}/api/screens/4
+Content-Type: application/json
+
+{
+  "name": "",
   "location": "Test"
 }

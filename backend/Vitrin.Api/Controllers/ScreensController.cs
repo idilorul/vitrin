@@ -50,7 +50,7 @@ public async Task<ActionResult<Screen>> GetById(int id)
     }
 
     [HttpPut("{id}")]
-    public async Task<ActionResult<Screen>> Update(int id, Screen updated)
+    public async Task<ActionResult<Screen>> Update(int id, UpdateScreenDto dto)
     {
         var screen =await _db.Screens.FirstOrDefaultAsync(s => s.Id == id);
 
@@ -59,9 +59,8 @@ public async Task<ActionResult<Screen>> GetById(int id)
             return NotFound();
         }
 
-        screen.Name = updated.Name;
-        screen.Location = updated.Location;
-        screen.IsOnline = updated.IsOnline;
+        screen.Name = dto.Name;
+        screen.Location = dto.Location;
 
        await _db.SaveChangesAsync();
         return Ok(screen);
