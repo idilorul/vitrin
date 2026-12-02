@@ -25,7 +25,7 @@ public class MediaController : ControllerBase
 
     [HttpPost]
     public async Task<IActionResult> Upload(IFormFile file)
-        {
+    {
         if (file == null || file.Length == 0)
         {
             return BadRequest("Dosya boş.");
@@ -56,5 +56,5 @@ public class MediaController : ControllerBase
         await _db.SaveChangesAsync();
 
         return Ok(media);
-}
+    }
 }
