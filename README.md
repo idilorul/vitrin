@@ -45,7 +45,7 @@ flowchart LR
 - [x] Project setup — ASP.NET Core Web API scaffold
 - [x] Screens API — first domain model and CRUD endpoints
 - [x] Database — PostgreSQL with EF Core migrations
-- [ ] Media upload — image/video library
+- [x] Media upload — image/video library
 - [ ] Admin panel — React + TypeScript
 - [ ] Screen player + real-time content push (SignalR)
 - [ ] Playlists, scheduling, online/offline status
