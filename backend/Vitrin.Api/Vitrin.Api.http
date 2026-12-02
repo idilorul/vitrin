@@ -51,3 +51,19 @@ Content-Type: application/json
   "name": "",
   "location": "Test"
 }
+
+###
+
+GET {{host}}/api/media
+
+###
+
+POST {{host}}/api/media
+Content-Type: multipart/form-data; boundary=VitrinBoundary
+
+--VitrinBoundary
+Content-Disposition: form-data; name="file"; filename="test.jpg"
+Content-Type: image/jpeg
+
+< ./test.jpg
+--VitrinBoundary--
