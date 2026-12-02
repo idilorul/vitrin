@@ -480,3 +480,9 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Yüklenen medya dosyaları (çalışma zamanı verisi)
+backend/Vitrin.Api/wwwroot/uploads/
+
+# Yerel test dosyaları
+backend/Vitrin.Api/test.jpg
