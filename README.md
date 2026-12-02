@@ -21,14 +21,14 @@ Retail stores, cafés and offices use screens to show menus, campaigns and annou
 
 ## Tech stack
 
-| Layer | Technology |
-|---|---|
-| Backend | C# · ASP.NET Core Web API (.NET 10) |
-| Real-time | SignalR |
-| Database | PostgreSQL · Entity Framework Core |
-| Frontend | React · TypeScript · Vite · TanStack Query · Tailwind CSS |
-| Testing | xUnit |
-| DevOps | Docker Compose · GitHub Actions |
+| Layer     | Technology                                                |
+| --------- | --------------------------------------------------------- |
+| Backend   | C# · ASP.NET Core Web API (.NET 10)                       |
+| Real-time | SignalR                                                   |
+| Database  | PostgreSQL · Entity Framework Core                        |
+| Frontend  | React · TypeScript · Vite · TanStack Query · Tailwind CSS |
+| Testing   | xUnit                                                     |
+| DevOps    | Docker Compose · GitHub Actions                           |
 
 ## Architecture
 
