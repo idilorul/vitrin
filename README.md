@@ -56,7 +56,9 @@ flowchart LR
 
 ## Getting started
 
-**Requirements:** [.NET 10 SDK](https://dotnet.microsoft.com/download)
+**Requirements:** [.NET 10 SDK](https://dotnet.microsoft.com/download), [Node.js](https://nodejs.org/) 20.19+ and PostgreSQL
+
+**Backend:**
 
 ```bash
 git clone https://github.com/idilorul/vitrin.git
@@ -66,6 +68,16 @@ dotnet run
 
 The API starts on `http://localhost:5224`.
 
+**Frontend** (in a second terminal):
+
+```bash
+cd vitrin/frontend
+npm install
+npm run dev
+```
+
+The admin panel opens on `http://localhost:5173`.
+
 ## Project structure
 
 ```
@@ -73,7 +85,7 @@ vitrin/
 ├── backend/
 │   ├── Vitrin.slnx          # .NET solution
 │   └── Vitrin.Api/          # ASP.NET Core Web API
-└── frontend/                # React + TypeScript (coming soon)
+└── frontend/                # React + TypeScript panel (Vite, Tailwind)
 ```
 
 ## Author
