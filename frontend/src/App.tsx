@@ -1,36 +1,47 @@
-import { useEffect, useState } from 'react'
-
-type Screen = {
-  id: number
-  name: string
-}
+import { useQuery } from "@tanstack/react-query";
+import { getScreens } from "./api/screens";
 
 function App() {
-  const [screens, setScreens] = useState<Screen[]>([])
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    fetch('http://localhost:5224/api/screens')
-      .then((res) => res.json())
-      .then((data: Screen[]) => setScreens(data))
-      .catch((err) => setError(String(err)))
-  }, [])
+  const { data: screens, isPending, isError, error } = useQuery({
+    queryKey: ["screens"],
+    queryFn: getScreens,
+  });
 
   return (
-    <main className="min-h-screen bg-slate-900 text-white p-8">
-      <h1 className="text-4xl font-bold mb-6">Vitrin</h1>
+    <div className="min-h-screen bg-gray-50 p-8">
+      <h1 className="mb-6 text-3xl font-bold text-gray-900">Vitrin</h1>
 
-      {error && <p className="text-red-400">Hata: {error}</p>}
+      {isPending && <p className="text-gray-500">Yükleniyor...</p>}
 
-      <ul className="space-y-2">
-        {screens.map((screen) => (
-          <li key={screen.id} className="bg-slate-800 rounded-lg p-4">
-            {screen.name}
-          </li>
-        ))}
-      </ul>
-    </main>
-  )
+      {isError && (
+        <p className="rounded bg-red-50 p-3 text-red-700">
+          Hata: {error.message}
+        </p>
+      )}
+
+      {screens && (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {screens.map((screen) => (
+            <div key={screen.id} className="rounded-xl bg-white p-5 shadow">
+              <div className="flex items-center justify-between">
+                <h2 className="text-lg font-semibold">{screen.name}</h2>
+                <span
+                  className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                    screen.isOnline
+                      ? "bg-green-100 text-green-700"
+                      : "bg-gray-200 text-gray-600"
+                  }`}
+                >
+                  {screen.isOnline ? "Çevrimiçi" : "Çevrimdışı"}
+                </span>
+              </div>
+              <p className="mt-1 text-sm text-gray-500">{screen.location}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }
 
-export default App
+export default App;
