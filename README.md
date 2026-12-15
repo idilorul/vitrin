@@ -67,6 +67,14 @@ flowchart LR
 ```bash
 git clone https://github.com/idilorul/vitrin.git
 cd vitrin/backend/Vitrin.Api
+
+# Use your own PostgreSQL user (add ;Password=... if it has one)
+export ConnectionStrings__DefaultConnection="Host=localhost;Port=5432;Database=vitrin;Username=YOUR_USER"
+
+# Create the database and tables
+dotnet tool install --global dotnet-ef --version "10.*"
+dotnet ef database update
+
 dotnet run
 ```
 
