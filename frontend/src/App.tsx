@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getScreens } from "./api/screens";
+import AddScreenForm from "./components/AddScreenForm";
 
 function App() {
   const { data: screens, isPending, isError, error } = useQuery({
@@ -10,6 +11,8 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-50 p-8">
       <h1 className="mb-6 text-3xl font-bold text-gray-900">Vitrin</h1>
+      
+      <AddScreenForm />
 
       {isPending && <p className="text-gray-500">Yükleniyor...</p>}
 

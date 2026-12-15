@@ -15,3 +15,20 @@ export async function getScreens(): Promise<Screen[]> {
   }
   return res.json();
 }
+
+export type CreateScreenInput = {
+  name: string;
+  location: string;
+};
+
+export async function createScreen(input: CreateScreenInput): Promise<Screen> {
+  const res = await fetch(`${API_URL}/api/screens`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  if (!res.ok) {
+    throw new Error(`Ekran eklenemedi (${res.status})`);
+  }
+  return res.json();
+}
