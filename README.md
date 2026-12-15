@@ -36,6 +36,8 @@ Retail stores, cafés and offices use screens to show menus, campaigns and annou
 
 ## Architecture
 
+This is the target architecture. SignalR and the screen player are not built yet.
+
 ```mermaid
 flowchart LR
     Admin["Admin panel<br/>(React + TS)"] -- REST --> API["ASP.NET Core API"]
@@ -43,6 +45,17 @@ flowchart LR
     API -- SignalR --> Player["Screen player<br/>(browser on a display)"]
     Player -- heartbeat --> API
 ```
+
+## Decisions
+
+**Uploaded files are stored on disk, not in the database.**
+Large videos would bloat the database and make reading them slower. The database only keeps each file's name, type, size and URL. The trade-off: a file and its record can get out of sync, so both have to be handled together.
+
+## Known limitations
+
+- No authentication yet: anyone who can reach the API can change data
+- No automated tests yet
+- Uploaded files live on one server's disk, so they must be moved if the server changes
 
 ## Roadmap
 
