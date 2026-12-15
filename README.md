@@ -2,7 +2,7 @@
 
 **A digital signage management platform.** Upload images and videos, build playlists, schedule them, and push content to screens in real time — while watching which screens are online.
 
-> 🚧 **Status: in active development.** This README describes the target product; the roadmap below shows what is already built.
+> 🚧 **Status: in active development.** See "Working today" for what is already built.
 
 ---
 
@@ -10,25 +10,29 @@
 
 Retail stores, cafés and offices use screens to show menus, campaigns and announcements. Updating them usually means someone walking to each screen with a USB stick. Vitrin lets an editor change what every screen shows from a single web panel, and the change appears instantly.
 
-## Planned features
+## Working today
 
-- **Screen management** — register screens with a 6-digit pairing code, group them by location
-- **Content library** — upload images and videos
-- **Playlists & scheduling** — e.g. breakfast menu 09:00–12:00, lunch menu afterwards
-- **Real-time updates** — content changes reach screens instantly via SignalR, no page refresh
-- **Live status** — see which screens are online or offline (heartbeat)
-- **Roles** — Admin and Editor permissions with JWT authentication
+- **Screens API**: create, read, update and delete screens, with input validation
+- **Media API**: upload files and list them
+- **Admin panel**: lists screens from the API
+
+## Planned
+
+- **Screen pairing**: register screens with a 6-digit code
+- **Playlists & scheduling**: e.g. breakfast menu 09:00–12:00, lunch menu afterwards
+- **Real-time updates**: push content changes to screens with SignalR
+- **Live status**: see which screens are online or offline (heartbeat)
+- **Roles**: Admin and Editor permissions with JWT authentication
 
 ## Tech stack
 
-| Layer     | Technology                                                |
-| --------- | --------------------------------------------------------- |
-| Backend   | C# · ASP.NET Core Web API (.NET 10)                       |
-| Real-time | SignalR                                                   |
-| Database  | PostgreSQL · Entity Framework Core                        |
-| Frontend  | React · TypeScript · Vite · TanStack Query · Tailwind CSS |
-| Testing   | xUnit                                                     |
-| DevOps    | Docker Compose · GitHub Actions                           |
+| Layer    | In use                                                    | Planned                         |
+| -------- | --------------------------------------------------------- | ------------------------------- |
+| Backend  | C# · ASP.NET Core Web API (.NET 10)                       | SignalR                         |
+| Database | PostgreSQL · Entity Framework Core                        |                                 |
+| Frontend | React · TypeScript · Vite · TanStack Query · Tailwind CSS |                                 |
+| Testing  |                                                           | xUnit                           |
+| DevOps   |                                                           | Docker Compose · GitHub Actions |
 
 ## Architecture
 
@@ -45,7 +49,7 @@ flowchart LR
 - [x] Project setup — ASP.NET Core Web API scaffold
 - [x] Screens API — first domain model and CRUD endpoints
 - [x] Database — PostgreSQL with EF Core migrations
-- [x] Media upload — image/video library
+- [x] Media API — upload and list files
 - [ ] Admin panel — React + TypeScript
 - [ ] Screen player + real-time content push (SignalR)
 - [ ] Playlists, scheduling, online/offline status
