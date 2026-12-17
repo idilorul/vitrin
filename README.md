@@ -14,7 +14,7 @@ Retail stores, cafés and offices use screens to show menus, campaigns and annou
 
 - **Screens API**: create, read, update and delete screens, with input validation
 - **Media API**: upload files and list them
-- **Admin panel**: lists screens and adds new ones
+- **Admin panel**: lists, adds and deletes screens
 
 ## Planned
 

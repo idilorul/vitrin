@@ -32,3 +32,12 @@ export async function createScreen(input: CreateScreenInput): Promise<Screen> {
   }
   return res.json();
 }
+
+export async function deleteScreen(id: number): Promise<void> {
+  const res = await fetch(`${API_URL}/api/screens/${id}`, {
+    method: "DELETE",
+  });
+  if (!res.ok) {
+    throw new Error(`Ekran silinemedi (${res.status})`);
+  }
+}
