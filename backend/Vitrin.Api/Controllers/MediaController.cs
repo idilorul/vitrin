@@ -9,6 +9,19 @@ namespace Vitrin.Api.Controllers;
 [Route("api/[controller]")]
 public class MediaController : ControllerBase
 {
+    private const long MaxFileSize = 100 * 1024 * 1024; // 100 MB
+
+    private static readonly Dictionary<string, string> AllowedTypes =
+        new(StringComparer.OrdinalIgnoreCase)
+        {
+            [".jpg"] = "image/jpeg",
+            [".jpeg"] = "image/jpeg",
+            [".png"] = "image/png",
+            [".webp"] = "image/webp",
+            [".mp4"] = "video/mp4",
+            [".webm"] = "video/webm",
+        };
+
     private readonly VitrinDbContext _db;
 
     public MediaController(VitrinDbContext db)
@@ -24,14 +37,27 @@ public class MediaController : ControllerBase
     }
 
     [HttpPost]
+    [RequestSizeLimit(MaxFileSize + 1024 * 1024)]
     public async Task<IActionResult> Upload(IFormFile file)
     {
+        // 1. Kontroller
         if (file == null || file.Length == 0)
         {
             return BadRequest("Dosya boş.");
         }
 
-        var extension = Path.GetExtension(file.FileName);
+        if (file.Length > MaxFileSize)
+        {
+            return BadRequest("Dosya en fazla 100 MB olabilir.");
+        }
+
+        var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+        if (!AllowedTypes.TryGetValue(extension, out var contentType))
+        {
+            return BadRequest("Sadece JPG, PNG, WEBP, MP4 ve WEBM yüklenebilir.");
+        }
+
+        // 2. Dosyayı diske yaz
         var storedName = $"{Guid.NewGuid()}{extension}";
 
         var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads");
@@ -43,10 +69,11 @@ public class MediaController : ControllerBase
             await file.CopyToAsync(stream);
         }
 
+        // 3. Bilgilerini veritabanına kaydet
         var media = new Media
         {
             FileName = file.FileName,
-            ContentType = file.ContentType,
+            ContentType = contentType,
             Size = file.Length,
             Url = $"/uploads/{storedName}",
             UploadedAt = DateTime.UtcNow
