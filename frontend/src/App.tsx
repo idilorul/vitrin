@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getScreens } from "./api/screens";
 import AddScreenForm from "./components/AddScreenForm";
 import ScreenCard from "./components/ScreenCard";
+import UploadMediaForm from "./components/UploadMediaForm";
 
 function App() {
   const { data: screens, isPending, isError, error } = useQuery({
@@ -34,6 +35,8 @@ function App() {
           ))}
         </div>
       )}
+      <h2 className="mt-10 mb-4 text-xl font-semibold text-gray-900">Medya</h2>
+      <UploadMediaForm />
     </div>
   );
 }
