@@ -9,6 +9,14 @@ export type Media = {
   uploadedAt: string;
 };
 
+export async function getMedia(): Promise<Media[]> {
+  const res = await fetch(`${API_URL}/api/media`);
+  if (!res.ok) {
+    throw new Error(`Medya listesi alınamadı (${res.status})`);
+  }
+  return res.json();
+}
+
 export async function uploadMedia(file: File): Promise<Media> {
   const body = new FormData();
   body.append("file", file);

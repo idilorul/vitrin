@@ -1,8 +1,15 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { uploadMedia } from "../api/media";
 
 function UploadMediaForm() {
-  const mutation = useMutation({ mutationFn: uploadMedia });
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation({
+    mutationFn: uploadMedia,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["media"] });
+    },
+  });
 
   return (
     <form

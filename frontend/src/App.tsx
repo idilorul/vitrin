@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getScreens } from "./api/screens";
 import AddScreenForm from "./components/AddScreenForm";
+import MediaGallery from "./components/MediaGallery";
 import ScreenCard from "./components/ScreenCard";
 import UploadMediaForm from "./components/UploadMediaForm";
 
@@ -35,8 +36,10 @@ function App() {
           ))}
         </div>
       )}
+
       <h2 className="mt-10 mb-4 text-xl font-semibold text-gray-900">Medya</h2>
       <UploadMediaForm />
+      <MediaGallery />
     </div>
   );
 }
